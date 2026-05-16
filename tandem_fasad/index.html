@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FACADE.COMPUTE | Калькулятор фасадов СК ТАНДЕМ 161</title>
+    <style>
+        /* ARCHITECT TANDEM 161 - CALC ENGINE */
+        :root { --gold: #c5a059; --black: #000000; --white: #ffffff; --gray: #111111; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--black); color: var(--white); font-family: "Georgia", serif; line-height: 1.5; padding-bottom: 100px; }
+        
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; border: 1px solid #222; }
+        header { text-align: center; border-bottom: 4px double var(--gold); padding: 30px 0; margin-bottom: 30px; }
+        .logo-small img { max-width: 120px; filter: grayscale(1) invert(1); margin-bottom: 10px; }
+        
+        h1 { font-size: 2.5rem; text-transform: uppercase; color: var(--gold); letter-spacing: -1px; }
+        
+        /* КАРТОЧКА КАЛЬКУЛЯТОРА */
+        .calc-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; margin-top: 20px; }
+        .input-group { background: var(--gray); border: 1px solid var(--gold); padding: 25px; }
+        .field { margin-bottom: 20px; }
+        label { display: block; font-size: 12px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; font-weight: bold; }
+        
+        input[type="range"], select { width: 100%; background: #000; border: 1px solid #333; color: #fff; padding: 10px; outline: none; }
+        .val-display { font-size: 1.2rem; font-weight: bold; color: var(--gold); float: right; }
+
+        /* МАНИФЕСТ КАЧЕСТВА */
+        .side-manifesto { font-size: 0.9rem; text-align: justify; border-left: 1px solid var(--gold); padding-left: 20px; }
+        .side-manifesto h4 { color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+
+        /* ЛИПКИЙ ФУТЕР */
+        .sticky-result { 
+            position: fixed; bottom: 0; left: 0; width: 100%; 
+            background: var(--gold); color: #000; padding: 20px; 
+            display: flex; justify-content: space-around; align-items: center; 
+            z-index: 1000; font-family: sans-serif;
+        }
+        .total-price { font-size: 2rem; font-weight: 900; }
+        .btn-max { background: #000; color: var(--gold); padding: 12px 25px; text-decoration: none; font-weight: bold; text-transform: uppercase; font-size: 13px; }
+        .pulse { animation: pulse-red 0.5s ease-in-out; }
+        @keyframes pulse-red { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+      
+        @media (max-width: 768px) { 
+            .calc-grid { grid-template-columns: 1fr; } 
+            
+            .sticky-result { 
+                flex-direction: column; 
+                gap: 5px; 
+                padding: 10px;
+            } 
+            
+            .total-price { font-size: 1.5rem; }
+
+            /* Текст манифеста теперь не прячется, а идет следом */
+            .side-manifesto { 
+                border-left: none; 
+                border-top: 1px solid var(--gold); 
+                padding-left: 0; 
+                padding-top: 15px; 
+                margin-top: 10px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo-small"><img src="../img/logo.jpg" alt="ТАНДЕМ"></div>
+        <h1>FACADE.COMPUTE</h1>
+        <p style="font-size: 10px; letter-spacing: 3px; color: #666;">ALGORITHM V 5.0 | СК ТАНДЕМ 161</p>
+    </header>
+
+    <div class="calc-grid">
+        <div class="input-group">
+            <div class="field">
+                <label>Тип материала:</label>
+                <select id="matType" onchange="calc()">
+                    <option value="1600">Гибкий кирпич (Премиум на сетке)</option>
+                    <option value="2100">Металлокассеты (Закрытый замок)</option>
+                    <option value="1850">Металлокассеты (Открытый замок)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Площадь фасада: <span class="val-display" id="areaDisplay">100 м²</span></label>
+                <input type="range" id="area" min="20" max="1000" value="100" step="5" oninput="calc()">
+            </div>
+
+            <div class="field">
+                <label>Утепление (базальт):</label>
+                <select id="iso" onchange="calc()">
+                    <option value="0">Без утепления</option>
+                    <option value="450">50мм (+450 р/м²)</option>
+                    <option value="750">100мм (+750 р/м²)</option>
+                    <option value="1100">150мм (+1100 р/м²)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label><input type="checkbox" id="work" onchange="calc()" checked> Монтажные работы включены</label>
+                <label><input type="checkbox" id="dop" onchange="calc()"> Доп. материалы (углы, отливы)</label>
+            </div>
+            
+            <div class="field">
+                <label>Ваш город:</label>
+                <select id="city" onchange="calc()">
+                    <option value="1">Ростов-на-Дону</option>
+                    <option value="1.2">Мариуполь / Донецк</option>
+                    <option value="1.1">Таганрог / Гуково</option>
+                    <option value="1.15">Краснодар</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="side-manifesto">
+            <h4>Прорабская сводка:</h4>
+            <p>Расчет является предварительным и базируется на СНиП 3.04.01-87. Для объектов в Мариуполе и ЛНР/ДНР учитывается коэффициент спец-логистики. Мы не просто продаем материал — мы гарантируем качество основания стен согласно ГК РФ.</p>
+            <p style="margin-top: 15px; color: var(--gold);">*Messenger Max автоматически получит параметры вашего расчета для подготовки сметы.</p>
+        </div>
+    </div>
+</div>
+
+<div class="sticky-result">
+    <div style="text-align: center;">
+        <span style="font-size: 10px; display: block; text-transform: uppercase;">Ориентировочная стоимость:</span>
+        <span class="total-price" id="res">0</span> <span style="font-weight: 900;">₽</span>
+    </div>
+    <a href="#" class="btn-max" onclick="sendToMax()">Отправить Максу</a>
+</div>
+
+<script>
+    function calc() {
+        const mat = parseInt(document.getElementById('matType').value);
+        const area = parseInt(document.getElementById('area').value);
+        const iso = parseInt(document.getElementById('iso').value);
+        const work = document.getElementById('work').checked ? 900 : 0;
+        const dop = document.getElementById('dop').checked ? 250 : 0;
+        const cityK = parseFloat(document.getElementById('city').value);
+
+        document.getElementById('areaDisplay').innerText = area + " м²";
+
+        let total = ((mat + iso + work + dop) * area) * cityK;
+        
+        const resEl = document.getElementById('res');
+        resEl.innerText = Math.round(total).toLocaleString();
+        resEl.classList.add('pulse');
+        setTimeout(() => resEl.classList.remove('pulse'), 500);
+    }
+
+    function sendToMax() {
+        const price = document.getElementById('res').innerText;
+        alert("Параметры FacadeCompute переданы. Макс свяжется с вами для уточнения деталей по цене " + price + " руб.");
+    }
+
+    calc();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СКЛАД ТАНДЕМ | Наличие материалов в регионах</title>
+    <style>
+        :root {
+            --bg: #000000;
+            --accent: #FFD700;
+            --card-bg: #111;
+            --danger: #ff4444;
+            --font: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: #fff; font-family: var(--font); line-height: 1.5; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        
+        /* ГАЗЕТНЫЙ ЗАГОЛОВОК */
+        header { border-bottom: 2px solid var(--accent); padding-bottom: 20px; margin-bottom: 40px; }
+        h1 { font-size: 2.5rem; text-transform: uppercase; font-weight: 900; }
+        .update-tag { color: var(--accent); font-size: 0.8rem; letter-spacing: 2px; }
+
+        /* СКЛАДСКАЯ СЕТКА */
+        .sklad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid #222;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .status-badge {
+            background: var(--danger);
+            color: white;
+            font-size: 0.7rem;
+            padding: 5px 10px;
+            position: absolute;
+            top: 10px; right: 10px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .product-card h3 { color: var(--accent); margin-bottom: 10px; font-size: 1.2rem; }
+        .stock-info { font-size: 0.9rem; margin-bottom: 20px; color: #aaa; }
+        .stock-count { font-size: 1.4rem; font-weight: bold; color: #fff; }
+
+        .location-tag { 
+            display: inline-block; 
+            padding: 2px 8px; 
+            background: #222; 
+            border: 1px solid #333; 
+            font-size: 0.7rem; 
+            margin-right: 5px;
+            margin-top: 10px;
+        }
+
+        /* КНОПКА БРОНИ */
+        .btn-reserve {
+            display: block;
+            width: 100%;
+            background: var(--accent);
+            color: #000;
+            text-align: center;
+            padding: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        /* ИНФО-БЛОК */
+        .logistics {
+            margin-top: 50px;
+            background: #111;
+            padding: 30px;
+            border-left: 5px solid var(--accent);
+        }
+        .logistics h2 { margin-bottom: 15px; color: var(--accent); }
+
+        @media (max-width: 600px) { h1 { font-size: 1.8rem; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="update-tag">СВОДКА ОБНОВЛЕНА: СЕГОДНЯ, 12:00</div>
+        <h1>СКЛАДСКИЕ ОСТАТКИ</h1>
+        <p>Прямые поставки фасадов по Югу России и Новым территориям.</p>
+    </header>
+
+    <div class="sklad-grid">
+        <!-- ТОВАР 1 -->
+        <div class="product-card">
+            <div class="status-badge">ДЕФИЦИТ</div>
+            <h3>Гибкий кирпич (Красный сланец)</h3>
+            <div class="stock-info">Доступно к отгрузке:</div>
+            <div class="stock-count">142 м²</div>
+            <div class="location-tag">Склад Ростов</div>
+            <div class="location-tag">Мариуполь (под заказ)</div>
+            <a href="https://wa.me: Кирпич Красный" class="btn-reserve">Забронировать</a>
+        </div>
+
+        <!-- ТОВАР 2 -->
+        <div class="product-card">
+            <h3>Металлокассеты (RAL 7016)</h3>
+            <div class="stock-info">Доступно к отгрузке:</div>
+            <div class="stock-count">850 м²</div>
+            <div class="location-tag">Склад Мариуполь</div>
+            <div class="location-tag">Склад Ростов</div>
+            <a href="https://wa.me: Кассеты 7016" class="btn-reserve">Уточнить цену</a>
+        </div>
+
+        <!-- ТОВАР 3 -->
+        <div class="product-card">
+            <div class="status-badge" style="background: #28a745;">В НАЛИЧИИ</div>
+            <h3>Клей-пена (Профессиональная)</h3>
+            <div class="stock-info">Доступно к отгрузке:</div>
+            <div class="stock-count">480 бал.</div>
+            <div class="location-tag">Все склады</div>
+            <a href="https://wa.me: Клей-пена" class="btn-reserve">Купить</a>
+        </div>
+    </div>
+
+    <section class="logistics">
+        <h2>Логистический хаб</h2>
+        <p>Еженедельно отправляем спецтранспорт по маршруту: <strong>Ростов -> Таганрог -> Мариуполь -> Бердянск -> Мелитополь.</strong></p>
+        <p style="margin-top: 10px; color: #888; font-size: 0.9rem;">Возможна оплата на месте при получении (уточняйте у менеджера).</p>
+    </section>
+</div>
+
+</body>
+</html>
